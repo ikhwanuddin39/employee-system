@@ -1,0 +1,76 @@
+:host {
+  display: block;
+}
+
+.table-shell {
+  .mat-mdc-row:last-child .mat-mdc-cell {
+    border-bottom: 0;
+  }
+
+  .mat-mdc-header-cell .mat-sort-header-content {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+  }
+
+  .mat-mdc-paginator {
+    min-height: 60px;
+  }
+}
+
+:host ::ng-deep .table-shell .mat-mdc-paginator-page-size {
+  align-items: center;
+  gap: 10px;
+}
+
+:host ::ng-deep .table-shell .mat-mdc-paginator-page-size-label {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: rgb(71 85 105);
+}
+
+:host ::ng-deep .table-shell .mat-mdc-paginator-page-size-select {
+  margin: 0;
+}
+
+:host ::ng-deep .table-shell .mat-mdc-paginator-page-size-select .mat-mdc-text-field-wrapper {
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgb(203 213 225);
+  background: rgb(248 250 252) !important;
+  --mdc-filled-text-field-container-color: rgb(248 250 252);
+  opacity: 1;
+}
+
+:host ::ng-deep .table-shell .mat-mdc-paginator-page-size-select .mdc-text-field,
+:host ::ng-deep .table-shell .mat-mdc-paginator-page-size-select .mat-mdc-form-field-flex {
+  background-color: rgb(248 250 252) !important;
+  opacity: 1;
+}
+
+:host ::ng-deep .table-shell .mat-mdc-paginator-page-size-select .mat-mdc-form-field-infix {
+  min-height: 34px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+:host ::ng-deep .table-shell .mat-mdc-paginator-page-size-select .mat-mdc-select-value {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgb(30 41 59);
+}
+
+:host ::ng-deep .table-shell .mat-mdc-paginator-page-size-select .mdc-line-ripple,
+:host
+  ::ng-deep
+  .table-shell
+  .mat-mdc-paginator-page-size-select
+  .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+:host ::ng-deep .table-shell .mat-mdc-paginator-range-label {
+  font-size: 0.78rem;
+  color: rgb(100 116 139);
+}

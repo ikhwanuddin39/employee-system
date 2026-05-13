@@ -1,0 +1,73 @@
+<div class="flex h-screen bg-gray-100">
+
+   <!-- Sidebar -->
+   <aside class="flex flex-col bg-white border-r border-gray-200 transition-all duration-300"
+      [class.w-64]="isSidebarOpen()" [class.w-16]="!isSidebarOpen()">
+      <!-- Logo -->
+      <div class="flex items-center gap-3 px-4 py-5 border-b border-gray-200">
+         <span class="text-blue-600 text-2xl font-bold shrink-0">EM</span>
+         @if (isSidebarOpen()) {
+         <span class="font-semibold text-gray-800 whitespace-nowrap">Employee App</span>
+         }
+      </div>
+
+      <!-- Nav -->
+      <nav class="flex-1 px-2 py-4 flex flex-col gap-1">
+         <a routerLink="/employees" routerLinkActive="bg-blue-50 text-blue-600"
+            class="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
+            <span class="text-xl shrink-0">👥</span>
+            @if (isSidebarOpen()) {
+            <span class="text-sm font-medium whitespace-nowrap">Employees</span>
+            }
+         </a>
+      </nav>
+
+      <!-- Logout -->
+      <div class="px-2 py-4 border-t border-gray-200">
+         <button (click)="logout()"
+            class="flex items-center gap-3 w-full px-3 py-2 rounded-lg text-gray-600 hover:bg-red-50 hover:text-red-600 transition-colors">
+            <span class="text-xl shrink-0">🚪</span>
+            @if (isSidebarOpen()) {
+            <span class="text-sm font-medium whitespace-nowrap">Logout</span>
+            }
+         </button>
+      </div>
+   </aside>
+
+   <!-- Main area -->
+   <div class="flex flex-col flex-1 overflow-hidden">
+
+      <!-- Topbar -->
+      <header class="flex items-center gap-4 bg-white border-b border-gray-200 px-4 py-3">
+         <!-- Toggle sidebar -->
+         <button (click)="toggleSidebar()"
+            class="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 transition-colors text-xl font-bold flex items-center justify-center w-8 h-8">
+            ☰
+         </button>
+
+         <!-- Page title (opsional, bisa dihapus) -->
+         <span class="text-sm font-medium text-gray-700">Employee Management</span>
+
+         <div class="flex-1"></div>
+
+         <!-- User badge -->
+         <div class="flex items-center gap-2 text-sm text-gray-600">
+            <div
+               class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-semibold text-xs">
+               AD
+            </div>
+            <span class="hidden sm:block">Admin</span>
+         </div>
+      </header>
+
+      <!-- Page content -->
+      <main class="flex-1 overflow-auto p-6">
+         <router-outlet />
+      </main>
+
+   </div>
+
+</div>
+
+<!-- Toast (global, dirender di sini agar selalu di atas) -->
+<!-- <app-toast /> -->

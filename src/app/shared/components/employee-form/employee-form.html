@@ -1,0 +1,180 @@
+<form [formGroup]="form" (ngSubmit)="onSave()"
+   class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+   <header class="flex items-start justify-between gap-4 border-b border-slate-200 bg-slate-50/70 px-5 py-5 sm:px-7">
+      <div>
+         <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            {{ mode === 'add' ? 'Data Karyawan' : 'Ubah Data Karyawan' }}
+         </h2>
+         <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-600 sm:text-[0.95rem]">
+            Isi data yang dibutuhkan.
+         </p>
+      </div>
+   </header>
+
+   <div class="space-y-6 px-5 py-5 sm:px-7 sm:py-6">
+      <section class="space-y-3">
+         <div>
+            <h3 class="text-sm font-bold text-slate-900">Data diri</h3>
+         </div>
+
+         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div class="flex flex-col gap-2">
+               <label for="username" class="text-sm font-semibold text-slate-700">Username <span
+                     class="text-red-500">*</span></label>
+               <input id="username" type="text" formControlName="username" placeholder="john.doe"
+                  autocomplete="username" [attr.aria-invalid]="isInvalid('username')"
+                  class="w-full rounded-2xl border bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100"
+                  [class.border-red-400]="isInvalid('username')" [class.border-slate-200]="!isInvalid('username')" />
+               @if (isInvalid('username')) {
+               <span class="text-xs font-medium text-red-600">Wajib diisi</span>
+               }
+            </div>
+
+            <div class="flex flex-col gap-2">
+               <label for="email" class="text-sm font-semibold text-slate-700">Email <span
+                     class="text-red-500">*</span></label>
+               <input id="email" type="email" formControlName="email" placeholder="john@example.com"
+                  autocomplete="email" [attr.aria-invalid]="isInvalid('email')"
+                  class="w-full rounded-2xl border bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100"
+                  [class.border-red-400]="isInvalid('email')" [class.border-slate-200]="!isInvalid('email')" />
+               @if (hasError('email', 'required')) {
+               <span class="text-xs font-medium text-red-600">Wajib diisi</span>
+               }
+               @if (hasError('email', 'email')) {
+               <span class="text-xs font-medium text-red-600">Format email salah</span>
+               }
+            </div>
+
+            <div class="flex flex-col gap-2">
+               <label for="firstName" class="text-sm font-semibold text-slate-700">Nama depan <span
+                     class="text-red-500">*</span></label>
+               <input id="firstName" type="text" formControlName="firstName" placeholder="John"
+                  autocomplete="given-name" [attr.aria-invalid]="isInvalid('firstName')"
+                  class="w-full rounded-2xl border bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100"
+                  [class.border-red-400]="isInvalid('firstName')" [class.border-slate-200]="!isInvalid('firstName')" />
+               @if (isInvalid('firstName')) {
+               <span class="text-xs font-medium text-red-600">Wajib diisi</span>
+               }
+            </div>
+
+            <div class="flex flex-col gap-2">
+               <label for="lastName" class="text-sm font-semibold text-slate-700">Nama belakang <span
+                     class="text-red-500">*</span></label>
+               <input id="lastName" type="text" formControlName="lastName" placeholder="Doe" autocomplete="family-name"
+                  [attr.aria-invalid]="isInvalid('lastName')"
+                  class="w-full rounded-2xl border bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100"
+                  [class.border-red-400]="isInvalid('lastName')" [class.border-slate-200]="!isInvalid('lastName')" />
+               @if (isInvalid('lastName')) {
+               <span class="text-xs font-medium text-red-600">Wajib diisi</span>
+               }
+            </div>
+         </div>
+      </section>
+
+      <section class="space-y-3">
+         <div>
+            <h3 class="text-sm font-bold text-slate-900">Data kerja</h3>
+         </div>
+
+         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div class="flex flex-col gap-2">
+               <label for="birthDate" class="text-sm font-semibold text-slate-700">Tanggal lahir <span
+                     class="text-red-500">*</span></label>
+               <input id="birthDate" type="date" formControlName="birthDate" [max]="today"
+                  [attr.aria-invalid]="isInvalid('birthDate')"
+                  class="w-full rounded-2xl border bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100"
+                  [class.border-red-400]="isInvalid('birthDate')" [class.border-slate-200]="!isInvalid('birthDate')" />
+               @if (hasError('birthDate', 'required')) {
+               <span class="text-xs font-medium text-red-600">Wajib diisi</span>
+               }
+               @if (hasError('birthDate', 'maxDateToday')) {
+               <span class="text-xs font-medium text-red-600">Tidak boleh lewat hari ini</span>
+               }
+            </div>
+
+            <div class="flex flex-col gap-2">
+               <label for="basicSalary" class="text-sm font-semibold text-slate-700">Gaji pokok <span
+                     class="text-red-500">*</span></label>
+               <input id="basicSalary" type="number" formControlName="basicSalary" min="0" placeholder="0"
+                  inputmode="numeric" [attr.aria-invalid]="isInvalid('basicSalary')"
+                  class="w-full rounded-2xl border bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100"
+                  [class.border-red-400]="isInvalid('basicSalary')"
+                  [class.border-slate-200]="!isInvalid('basicSalary')" />
+               @if (hasError('basicSalary', 'required')) {
+               <span class="text-xs font-medium text-red-600">Wajib diisi</span>
+               }
+               @if (hasError('basicSalary', 'min')) {
+               <span class="text-xs font-medium text-red-600">Harus lebih dari 0</span>
+               }
+            </div>
+
+            <div class="flex flex-col gap-2">
+               <label for="status" class="text-sm font-semibold text-slate-700">Status <span
+                     class="text-red-500">*</span></label>
+               <select id="status" formControlName="status" [attr.aria-invalid]="isInvalid('status')"
+                  class="w-full rounded-2xl border bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100"
+                  [class.border-red-400]="isInvalid('status')" [class.border-slate-200]="!isInvalid('status')">
+                  <option value="">Pilih status</option>
+                  @for (status of statuses; track status) {
+                  <option [value]="status">{{ status }}</option>
+                  }
+               </select>
+               @if (isInvalid('status')) {
+               <span class="text-xs font-medium text-red-600">Wajib diisi</span>
+               }
+            </div>
+
+            <div class="flex flex-col gap-2">
+               <label for="group" class="text-sm font-semibold text-slate-700">Group <span
+                     class="text-red-500">*</span></label>
+
+               <input
+                  class="w-full rounded-2xl border bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100"
+                  [class.border-red-400]="isInvalid('group')" [class.border-slate-200]="!isInvalid('group')" matInput
+                  type="text" placeholder="Pilih grup" formControlName="group" [matAutocomplete]="auto"
+                  [attr.aria-invalid]="isInvalid('group')" />
+               <mat-autocomplete #auto="matAutocomplete">
+                  @for (group of filteredGroups$ | async; track group) {
+                  <mat-option [value]="group">{{ group }}</mat-option>
+                  }
+               </mat-autocomplete>
+               @if (isInvalid('group')) {
+               <span class="text-xs font-medium text-red-600">Wajib diisi</span>
+               }
+            </div>
+         </div>
+      </section>
+
+      <section class="space-y-3">
+         <div>
+            <h3 class="text-sm font-bold text-slate-900">Keterangan</h3>
+         </div>
+
+         <div class="flex flex-col gap-2">
+            <label for="description" class="text-sm font-semibold text-slate-700">Keterangan <span
+                  class="text-red-500">*</span></label>
+            <textarea id="description" formControlName="description" rows="4" placeholder="Tulis keterangan singkat"
+               [attr.aria-invalid]="isInvalid('description')"
+               class="min-h-32 w-full rounded-2xl border bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100"
+               [class.border-red-400]="isInvalid('description')"
+               [class.border-slate-200]="!isInvalid('description')"></textarea>
+            @if (isInvalid('description')) {
+            <span class="text-xs font-medium text-red-600">Wajib diisi</span>
+            }
+         </div>
+      </section>
+   </div>
+
+   <footer
+      class="flex flex-col-reverse gap-3 border-t border-slate-200 bg-slate-50/60 px-5 py-4 sm:flex-row sm:justify-end sm:px-7">
+      <button type="button"
+         class="inline-flex items-center justify-center rounded-2xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+         (click)="onCancel()">
+         Batal
+      </button>
+      <button type="submit" [disabled]="form.invalid"
+         class="inline-flex items-center justify-center rounded-2xl border border-blue-600 bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-blue-700 disabled:cursor-not-allowed disabled:border-slate-300 disabled:bg-slate-400 disabled:opacity-70">
+         {{ mode === 'add' ? 'Simpan' : 'Simpan' }}
+      </button>
+   </footer>
+</form>
