@@ -127,21 +127,27 @@ export class EmployeeListComponent {
 
   // ── Navigation ───────────────────────────────────────────
   goToAdd(): void {
+    this.employeeService.saveListParams(this.queryParams());
     this.router.navigate(['/employees/add']);
   }
 
-  goToDetail(emp: TableRow): void {
-    this.router.navigate(['/employees', emp['id']], {
+  goToDetail(emp: string): void {
+    console.log(emp);
+
+    this.employeeService.saveListParams(this.queryParams());
+    this.router.navigate(['/employees', emp], {
       queryParamsHandling: 'preserve',
     });
   }
 
   // ── Actions ──────────────────────────────────────────────
   onEdit(emp: TableRow): void {
+    this.employeeService.saveListParams(this.queryParams());
     this.toastService.show(`Edit: ${emp['firstName']} ${emp['lastName']}`, 'warning');
   }
 
   onDelete(emp: TableRow): void {
+    this.employeeService.saveListParams(this.queryParams());
     this.toastService.show(`Delete: ${emp['firstName']} ${emp['lastName']}`, 'danger');
   }
 

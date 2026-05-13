@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { BehaviorSubject, map, Observable, of, throwError } from 'rxjs';
 import { Employee } from '@models/employee.model';
 import { EMPLOYEES_DATA } from '@data/employees.data';
@@ -8,6 +8,25 @@ import { EMPLOYEES_DATA } from '@data/employees.data';
 })
 export class EmployeeService {
   private employeesSubject = new BehaviorSubject<Employee[]>([...EMPLOYEES_DATA]);
+  private readonly STORAGE_KEY = 'employee_list_params';
+
+  readonly listParams = signal<Record<string, string>>(
+    this.loadParams()
+  );
+
+  saveListParams(params: Record<string, string>): void {
+    sessionStorage.setItem(this.STORAGE_KEY, JSON.stringify(params));
+    this.listParams.set(params);
+  }
+
+  private loadParams(): Record<string, string> {
+    try {
+      const stored = sessionStorage.getItem(this.STORAGE_KEY);
+      return stored ? JSON.parse(stored) : {};
+    } catch {
+      return {};
+    }
+  }
 
   getAll(): Observable<Employee[]> {
     return this.employeesSubject.asObservable();

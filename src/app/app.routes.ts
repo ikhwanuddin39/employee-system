@@ -43,7 +43,7 @@ export const routes: Routes = [
             path: 'employees/:id',
             loadComponent: () =>
                import('./features/employee/employee-detail/employee-detail').then(
-                  (m) => m.EmployeeDetail
+                  (m) => m.EmployeeDetailComponent
                ),
          },
       ],
