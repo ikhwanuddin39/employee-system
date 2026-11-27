@@ -1,59 +1,101 @@
-# EmployeeSystem
+# Employee Management System
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.7.
+Aplikasi *employee management* berbasis Angular untuk mendemonstrasikan alur login, pengelolaan daftar karyawan, penambahan data karyawan, dan halaman detail karyawan.
 
-## Development server
+## Teknologi
 
-To start a local development server, run:
+- Angular 21
+- Angular Material
+- Tailwind CSS
+- RxJS
+- TypeScript
+- Vitest
 
-```bash
-ng serve
-```
+## Persyaratan
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Node.js 20 atau lebih baru
+- npm 10 atau lebih baru
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Instalasi
 
 ```bash
-ng generate --help
+npm install
 ```
 
-## Building
-
-To build the project run:
+## Menjalankan Aplikasi
 
 ```bash
-ng build
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Buka `http://localhost:4200/` pada browser.
 
-## Running unit tests
+## Kredensial Demo
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Gunakan kredensial berikut pada halaman login:
+
+```text
+Username: admin
+Password: password
+```
+
+Status login disimpan pada `localStorage` browser.
+
+## Fitur
+
+- Login dengan validasi form dan data kredensial *hardcoded*
+- Daftar 100 data karyawan dummy
+- Paging dengan pilihan jumlah data per halaman
+- Sorting pada kolom tabel
+- Pencarian berdasarkan nama
+- Filter berdasarkan group menggunakan aturan pencarian AND
+- Penyimpanan pencarian, filter, sorting, dan pagination pada query URL
+- Form penambahan karyawan dengan validasi seluruh field wajib
+- Validasi format email dan batas tanggal lahir
+- Pencarian pada pilihan group
+- Halaman detail dengan format mata uang Rupiah
+- Navigasi kembali sambil mempertahankan filter dan pencarian sebelumnya
+- Notifikasi aksi Edit dan Delete dengan warna yang berbeda
+
+## Konfigurasi Environment
+
+Konfigurasi environment berada di:
+
+```text
+src/environments/environment.ts
+```
+
+Contoh konfigurasi:
+
+```typescript
+export const environment = {
+  production: false,
+  apiUrl: 'https://your-api.com/api',
+};
+```
+
+Pada implementasi saat ini, data karyawan dan autentikasi menggunakan mock data dan tidak memerlukan backend atau koneksi API. Penambahan, pengubahan, dan penghapusan data bersifat sementara pada memori aplikasi.
+
+Ketika aplikasi nantinya terhubung ke backend, gunakan `apiUrl` sebagai URL dasar API.
+
+## Perintah Pengembangan
+
+Menjalankan server pengembangan:
 
 ```bash
-ng test
+npm start
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Membuat build produksi:
 
 ```bash
-ng e2e
+npm run build
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Menjalankan unit test:
 
-## Additional Resources
+```bash
+npm test
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Build produksi akan disimpan pada direktori `dist/`.
